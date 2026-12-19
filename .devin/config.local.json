@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(php artisan)",
+      "Exec(grep)",
+      "Exec(sed)"
+    ]
+  }
+}

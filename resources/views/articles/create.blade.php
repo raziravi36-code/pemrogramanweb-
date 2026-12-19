@@ -1,0 +1,73 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Artikel')
+
+@section('content')
+<div class="max-w-2xl mx-auto">
+    <a href="{{ route('articles.index') }}"
+       class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3B82F6] hover:text-[#2563EB] transition-colors mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="m15 18-6-6 6-6"/></svg>
+        Kembali ke daftar artikel
+    </a>
+
+    <div class="bg-white border border-[#E2E8F0] rounded-2xl shadow-[0_1px_3px_rgba(30,41,59,0.05)] p-6 sm:p-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#FCE7F3] text-[#1D4ED8] text-xs font-bold tracking-wide uppercase mb-3">Formulir Baru</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight mb-2">Tambah Artikel / Berita</h1>
+        <p class="text-sm text-[#94A3B8] mb-8">
+            Isi formulir di bawah untuk menambahkan berita baru. Gambar menggunakan
+            URL (opsional); jika kosong, sistem memakai placeholder online.
+        </p>
+
+        @if ($errors->any())
+            <div class="bg-[#FDECEA] border border-[#F5C2BD] text-[#A33A32] px-4 py-3 rounded-xl text-sm mb-6">
+                <strong class="font-bold">Terjadi kesalahan:</strong>
+                <ul class="list-disc list-inside mt-1 space-y-0.5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('articles.store') }}" method="POST" class="space-y-5">
+            @csrf
+
+            <div>
+                <label for="title" class="block text-sm font-bold text-[#1E293B] mb-1.5">Judul Artikel</label>
+                <input type="text" id="title" name="title" value="{{ old('title') }}"
+                       required placeholder="Masukkan judul berita"
+                       class="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#1E293B] placeholder-[#CBD5E1] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/40 focus:border-[#3B82F6] transition">
+            </div>
+
+            <div>
+                <label for="image" class="block text-sm font-bold text-[#1E293B] mb-1.5">URL Gambar (opsional)</label>
+                <input type="url" id="image" name="image" value="{{ old('image') }}"
+                       placeholder="https://example.com/gambar.jpg"
+                       class="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#1E293B] placeholder-[#CBD5E1] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/40 focus:border-[#3B82F6] transition">
+                <p class="mt-1.5 text-xs text-[#94A3B8]">
+                    Jika dikosongkan, sistem memakai gambar placeholder dari
+                    <code class="bg-[#FCE7F3] text-[#1D4ED8] px-1.5 py-0.5 rounded">picsum.photos</code>.
+                </p>
+            </div>
+
+            <div>
+                <label for="body" class="block text-sm font-bold text-[#1E293B] mb-1.5">Isi Berita</label>
+                <textarea id="body" name="body" rows="10" required
+                          placeholder="Tulis isi berita di sini..."
+                          class="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#1E293B] placeholder-[#CBD5E1] text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/40 focus:border-[#3B82F6] transition resize-y">{{ old('body') }}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="submit"
+                        class="px-6 py-2.5 rounded-xl bg-[#3B82F6] text-white text-sm font-bold shadow-sm hover:bg-[#2563EB] transition-colors">
+                    Simpan Artikel
+                </button>
+                <a href="{{ route('articles.index') }}"
+                   class="px-6 py-2.5 rounded-xl border border-[#E2E8F0] text-[#475569] text-sm font-bold hover:border-[#3B82F6] hover:text-[#1D4ED8] transition-colors">
+                    Batal
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
